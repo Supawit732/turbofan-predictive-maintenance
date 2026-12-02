@@ -1,0 +1,7 @@
+.git
+notebooks
+tests
+__pycache__
+*.pyc
+.pytest_cache
+reports/figures
