@@ -1,0 +1,4 @@
+strategy,total_cost,unplanned_failure_cost,planned_maintenance_cost,lost_life_cost,n_units,n_failures,n_planned,avg_lost_life_cycles,savings_vs_run_to_failure_pct,savings_vs_fixed_pct
+Run-to-failure,6000000.0,6000000.0,0.0,0.0,100,100,0,0.0,0.0,-198.5965959988056
+Fixed interval (N=145),2009400.0,240000.0,1152000.0,617400.0,100,4,96,64.3125,66.51,0.0
+Predictive (RUL<30),1514300.0,0.0,1200000.0,314300.0,100,0,100,31.43,74.76166666666667,24.639195779834775

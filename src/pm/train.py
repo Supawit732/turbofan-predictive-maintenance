@@ -21,7 +21,7 @@ from sklearn.linear_model import LinearRegression, LogisticRegression
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
-from . import config, data, evaluate, explain, labels
+from . import config, cost, data, evaluate, explain, labels
 from .features import build_features, feature_names
 
 SEED = config.RANDOM_SEED
@@ -213,6 +213,7 @@ def run() -> dict[str, Any]:
         "xgb_grid_cv_rmse": grid_scores,
         "regression_results": results,
         "classification_results": class_results,
+        "business": cost.run_business_analysis(oof_df),
         "n_train_units": int(train["unit"].nunique()),
         "n_test_units": int(test["unit"].nunique()),
         "n_cv_folds": len(splits),

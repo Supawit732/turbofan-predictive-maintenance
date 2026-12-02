@@ -371,5 +371,60 @@
     "xgboost": "3.4.1",
     "pandas": "3.0.5",
     "numpy": "2.5.3"
+  },
+  "business": {
+    "assumptions_NOTE": "ALL COSTS ARE ILLUSTRATIVE ASSUMPTIONS, NOT REAL DATA",
+    "assumptions": {
+      "unplanned_failure_cost": 50000.0,
+      "planned_maintenance_cost": 10000.0,
+      "downtime_cost_per_cycle": 1000.0,
+      "unplanned_downtime_cycles": 10,
+      "planned_downtime_cycles": 2,
+      "lost_life_cost_per_cycle": 100.0
+    },
+    "evaluation": "100 train engines, full run-to-failure life, out-of-fold predicted RUL (best regressor)",
+    "default_threshold": 30,
+    "fixed_interval_cycles": 145,
+    "best_threshold": 10,
+    "best_threshold_total_cost": 1298400.0,
+    "best_threshold_savings_vs_run_to_failure_pct": 78.36,
+    "strategies": {
+      "Run-to-failure": {
+        "total_cost": 6000000.0,
+        "unplanned_failure_cost": 6000000.0,
+        "planned_maintenance_cost": 0.0,
+        "lost_life_cost": 0.0,
+        "n_units": 100,
+        "n_failures": 100,
+        "n_planned": 0,
+        "avg_lost_life_cycles": 0.0,
+        "savings_vs_run_to_failure_pct": 0.0,
+        "savings_vs_fixed_pct": -198.5965959988056
+      },
+      "Fixed interval (N=145)": {
+        "total_cost": 2009400.0,
+        "unplanned_failure_cost": 240000.0,
+        "planned_maintenance_cost": 1152000.0,
+        "lost_life_cost": 617400.0,
+        "n_units": 100,
+        "n_failures": 4,
+        "n_planned": 96,
+        "avg_lost_life_cycles": 64.3125,
+        "savings_vs_run_to_failure_pct": 66.51,
+        "savings_vs_fixed_pct": 0.0
+      },
+      "Predictive (RUL<30)": {
+        "total_cost": 1514300.0,
+        "unplanned_failure_cost": 0.0,
+        "planned_maintenance_cost": 1200000.0,
+        "lost_life_cost": 314300.0,
+        "n_units": 100,
+        "n_failures": 0,
+        "n_planned": 100,
+        "avg_lost_life_cycles": 31.43,
+        "savings_vs_run_to_failure_pct": 74.76166666666667,
+        "savings_vs_fixed_pct": 24.639195779834775
+      }
+    }
   }
 }
